@@ -26,6 +26,20 @@ public class Application {
                     System.out.println(resultSet.getString("phone"));
                 }
             }
+
+            // пример с DAO
+            var dao = new UserDAO(conn);
+
+            var user = new User("Maria", "888888888");
+            System.out.println("User Id before save: " + user.getId()); // null
+            dao.save(user);
+            System.out.println("User Id after save: " + user.getId()); // Здесь уже выводится какой-то id
+
+            // Возвращается Optional<User>
+            var user2 = dao.find(user.getId()).get();
+            if (user2.getId() == user.getId()) {
+                System.out.println("DAO Ok. User: " + user2.getId() + ' ' + user2.getName() + ' ' +user2.getPhone());
+            }
         }
     }
 }
